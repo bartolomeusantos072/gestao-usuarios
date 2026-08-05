@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Gerenciamento de Usuários (Estilo Salesforce)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- TELA DE LOGIN -->
+  <div id="loginSection" class="card login-wrapper">
+    <h2>Login Admin</h2>
+    <p style="font-size: 0.85rem; color: #666; margin-bottom: 15px;">Login Padrão: <b>admin@exemplo.com</b> | Senha: <b>admin123</b></p>
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Nome de Usuário (Email)</label>
+        <input type="email" id="loginEmail" required value="admin@exemplo.com">
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" id="loginPassword" required value="admin123">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Entrar</button>
+    </form>
+  </div>
+
+  <!-- PAINEL ADMINISTRATIVO -->
+  <div id="appSection" class="hidden">
+    <div class="header">
+      <div>
+        <h1>Configuração > Usuários</h1>
+        <small>Gerenciamento Centralizado de Acessos</small>
+      </div>
+      <div>
+        <span id="currentUserDisplay" style="margin-right: 15px; font-weight: bold;"></span>
+        <button onclick="logout()" class="btn btn-secondary">Sair</button>
+      </div>
+    </div>
+
+    <!-- Formulário de Criação -->
+    <div class="card">
+      <h2>Novo Usuário</h2>
+      <form id="createUserForm">
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Nome</label>
+            <input type="text" id="firstName" required>
+          </div>
+          <div class="form-group">
+            <label>Sobrenome</label>
+            <input type="text" id="lastName" required>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" required>
+          </div>
+          <div class="form-group">
+            <label>Nome de Usuário (Username único)</label>
+            <input type="text" id="username" placeholder="usuario@empresa.com" required>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Licença</label>
+            <select id="license">
+              <option value="Salesforce">Salesforce</option>
+              <option value="Salesforce Platform">Salesforce Platform</option>
+              <option value="Chatter Free">Chatter Free</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Perfil</label>
+            <select id="profile">
+              <option value="Administrador do Sistema">Administrador do Sistema</option>
+              <option value="Minimum Access - Salesforce">Minimum Access - Salesforce</option>
+              <option value="Usuário Padrão">Usuário Padrão</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Papel (Role)</label>
+            <select id="role">
+              <option value="Nenhum">Nenhum</option>
+              <option value="Western Sales Team">Western Sales Team</option>
+              <option value="Gerente Comercial">Gerente Comercial</option>
+              <option value="Suporte TI">Suporte TI</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Senha Inicial</label>
+            <input type="password" id="password" required value="123456">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar Usuário</button>
+      </form>
+    </div>
+
+    <!-- Tabela de Listagem -->
+    <div class="card">
+      <h2>Usuários Cadastrados</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Nome / Alias</th>
+            <th>Username</th>
+            <th>Licença / Perfil</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="userTableBody">
+          <!-- Linhas geradas via JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
