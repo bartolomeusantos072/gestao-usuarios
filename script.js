@@ -1,6 +1,4 @@
-
-  // Inicialização do Banco de Dados Local
-  const defaultUsers = [
+const defaultUsers = [
     {
       id: "1",
       firstName: "Admin",
@@ -12,7 +10,7 @@
       profile: "Administrador do Sistema",
       role: "Suporte TI",
       password: "admin123",
-      status: "Ativo" // Ativo, Desativado, Congelado, Bloqueado
+      status: "Ativo"
     }
   ];
 
@@ -29,9 +27,37 @@
     saveUsers(defaultUsers);
   }
 
-  // Controle de Sessão
+  // Controle de Sessão e Navegação
   let loggedUser = null;
 
+  function navigateTo(page) {
+    const pageHome = document.getElementById("pageHome");
+    const pageUsers = document.getElementById("pageUsers");
+    const navHome = document.getElementById("navHome");
+    const navUsers = document.getElementById("navUsers");
+
+    if (page === 'users') {
+      pageHome.classList.add("hidden");
+      pageUsers.classList.remove("hidden");
+      navHome.classList.remove("active");
+      navUsers.classList.add("active");
+      renderUsers();
+    } else {
+      pageHome.classList.remove("hidden");
+      pageUsers.classList.add("hidden");
+      navHome.classList.add("active");
+      navUsers.classList.remove("active");
+      updateDashboard();
+    }
+  }
+
+  function updateDashboard() {
+    const users = getUsers();
+    document.getElementById("totalUsersCount").innerText = users.length;
+    document.getElementById("activeUsersCount").innerText = users.filter(u => u.status === "Ativo").length;
+  }
+
+  // Login
   document.getElementById("loginForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const email = document.getElementById("loginEmail").value;
@@ -59,7 +85,8 @@
     document.getElementById("loginSection").classList.add("hidden");
     document.getElementById("appSection").classList.remove("hidden");
     document.getElementById("currentUserDisplay").innerText = `${user.firstName} (${user.profile})`;
-    renderUsers();
+    
+    navigateTo('home');
   });
 
   function logout() {
@@ -81,8 +108,6 @@
 
     const firstName = document.getElementById("firstName").value;
     const lastName = document.getElementById("lastName").value;
-    
-    // Gerar Alias automático (1ª letra do nome + 4 primeiras do sobrenome)
     const alias = (firstName.charAt(0) + lastName.slice(0, 4)).toLowerCase();
 
     const newUser = {
@@ -106,7 +131,7 @@
     alert("Usuário adicionado com sucesso!");
   });
 
-  // Alteração de Status (Congelar, Desativar, Bloquear, Reativar)
+  // Alteração de Status
   function setStatus(userId, newStatus) {
     const users = getUsers();
     const userIndex = users.findIndex(u => u.id === userId);
@@ -159,4 +184,3 @@
       tbody.appendChild(tr);
     });
   }
-
